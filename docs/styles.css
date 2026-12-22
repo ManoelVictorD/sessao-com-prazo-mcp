@@ -69,7 +69,8 @@ h1 {
 h2 { font-size: 1.5rem; margin-top: 0; letter-spacing: var(--tracking-secao); }
 .subtitulo { font-size: var(--texto-subtitulo); max-width: var(--leitura); }
 .caso { color: var(--papel-2); font-size: 0.95rem; }
-main { padding: var(--espaco-3); display: grid; gap: var(--espaco-4); }
+main { padding: var(--espaco-3); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-4); }
+main > section { min-width: 0; }
 .painel {
   background: var(--noite-2); color: var(--papel);
   border-radius: calc(var(--raio) + var(--borda-cartao)); padding: var(--espaco-3);
@@ -138,6 +139,8 @@ code { font-family: var(--fonte-codigo); }
 a { color: var(--brasa-escura); font-weight: 700; }
 footer { padding: 0 var(--espaco-3) var(--espaco-4); color: var(--tinta-suave); }
 @media (max-width: 640px) {
+  .garantias { grid-template-columns: minmax(0, 1fr); }
+  h1 { font-size: 1.85rem; }
   .topo { padding: var(--espaco-3) var(--espaco-2); }
   main { padding: var(--espaco-2); }
   .painel { padding: var(--espaco-2); }
