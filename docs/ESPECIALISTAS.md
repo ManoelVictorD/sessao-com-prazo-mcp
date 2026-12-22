@@ -127,3 +127,21 @@ só por superfície inexistente, conferido ao vivo nesta passada.
   runbook; tracing distribuído é N/A sem frota de serviços e
   log estruturado vale onde há serviço, sem dado pessoal.
 - ESP-21 Dados, ML e IA Aplicada: aplicado: cartão de modelo em `docs/MODEL-CARD.md` e cartão do conjunto de dados em `docs/DATASET-CARD.md`; avaliação dourada e adversarial no CI, precisão medida pela suíte, viés e deriva declarados, saída tratada como não confiável, alternativa sem automação e humano decidindo. Avaliação humana amostral com rubrica e avaliador independente declarada nos cartões.
+
+## Revalidacao ESP-15 a ESP-21 (22/12/2026, passada das 16:30)
+
+Conferencia ao vivo sobre o HEAD 2fe656c7f2 (arvore remota, workflows e
+check-runs verdes), frente E do lote de 22/12. Correcao aplicada nesta
+passada onde faltava, um commit por repo. Veredito sem prova nao conta:
+cada linha cita o arquivo ou job conferido.
+
+- ESP-15 Performance: PASSA. `scripts/perf-budget.mjs` no CI, carga k6 provando 200 dentro do teto e 429 acima, `lighthouserc.json`.
+- ESP-16 Acessibilidade: PASSA. axe no job gate visual, console zero, axe, regressao 3 viewports e performance, teclado em `scripts/teclado-check.py`.
+- ESP-17 Codigo limpo e higiene: PASSA. job build + testes + lint verde, ruff, formato, tipos e Bandit.
+- ESP-18 Documentacao e DX: PASSA. README com exemplo executavel em
+  bloco de codigo, SECURITY.md, CHANGELOG.md e CONTRIBUTING.md na raiz
+  e `llms.txt` criado nesta passada na raiz do repositorio, com links
+  para as paginas em Markdown (baseline A159).
+- ESP-19 Release e supply chain: PASSA. `.github/workflows/release.yml` com SBOM SPDX e attestations write, job SBOM (Syft) verde e drill de rollback com RTO medido no CI.
+- ESP-20 Observabilidade e incidente: PASSA. `.github/workflows/uptime.yml`, `docs/SLO.md`, `docs/RUNBOOK.md`, `INCIDENT-RESPONSE.md` e security.txt publicado.
+- ESP-21 Dados, ML e IA Aplicada: PASSA: superficie de agente e MCP com job adversarial de IA (injecao e exfiltracao) verde, `docs/MODEL-CARD.md` e `docs/DATASET-CARD.md`, saida de modelo tratada como nao confiavel.

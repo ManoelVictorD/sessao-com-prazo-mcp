@@ -1,0 +1,20 @@
+# sessao-com-prazo-mcp
+
+> Mapa de documentacao do sessao-com-prazo-mcp para agentes e pessoas: comece pelo README e pelos vereditos de especialistas.
+
+## Documentacao
+
+- [README.md](https://github.com/ManoelVictorD/sessao-com-prazo-mcp/blob/main/README.md): Visao geral, uso e exemplo executavel
+- [docs/ESPECIALISTAS.md](https://github.com/ManoelVictorD/sessao-com-prazo-mcp/blob/main/docs/ESPECIALISTAS.md): Vereditos dos especialistas ESP-01 a ESP-21 com evidencia
+- [docs/MATRIZ-TESTES.md](https://github.com/ManoelVictorD/sessao-com-prazo-mcp/blob/main/docs/MATRIZ-TESTES.md): Matriz de testes por camada
+- [docs/DESIGN.md](https://github.com/ManoelVictorD/sessao-com-prazo-mcp/blob/main/docs/DESIGN.md): Identidade, layout e decisoes de design
+- [SECURITY.md](https://github.com/ManoelVictorD/sessao-com-prazo-mcp/blob/main/SECURITY.md): Politica de seguranca e canal de reporte
+- [PRIVACY.md](https://github.com/ManoelVictorD/sessao-com-prazo-mcp/blob/main/PRIVACY.md): Privacidade e tratamento de dados
+- [CHANGELOG.md](https://github.com/ManoelVictorD/sessao-com-prazo-mcp/blob/main/CHANGELOG.md): Historico de versoes
+- [CONTRIBUTING.md](https://github.com/ManoelVictorD/sessao-com-prazo-mcp/blob/main/CONTRIBUTING.md): Como contribuir e rodar os gates
+- [docs/RUNBOOK.md](https://github.com/ManoelVictorD/sessao-com-prazo-mcp/blob/main/docs/RUNBOOK.md): Operacao, rollback e resposta a incidente
+- [docs/SLO.md](https://github.com/ManoelVictorD/sessao-com-prazo-mcp/blob/main/docs/SLO.md): Objetivos de nivel de servico
+
+## Codigo
+
+- [Repositorio](https://github.com/ManoelVictorD/sessao-com-prazo-mcp): codigo, testes e workflows do CI
