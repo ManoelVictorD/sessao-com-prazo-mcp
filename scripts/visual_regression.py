@@ -164,6 +164,9 @@ def main() -> int:
                 pagina.evaluate("document.fonts.ready.then(() => true)")
                 pagina.wait_for_timeout(150)
                 captura = pagina.screenshot(full_page=True)
+                relatorio = RAIZ / "reports" / "visual" / f"{nome}.png"
+                relatorio.parent.mkdir(parents=True, exist_ok=True)
+                relatorio.write_bytes(captura)
                 destino = BASELINES / f"{nome}.png"
                 if argumentos.atualizar:
                     destino.parent.mkdir(parents=True, exist_ok=True)
