@@ -46,6 +46,9 @@ def _loopback(host: str) -> bool:
 class ServidorHTTP(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = True
+    # Fila de aceitação ampla: rajada de initialize recebe 429 do governador,
+    # nunca reset de conexão por backlog curto do socket.
+    request_queue_size = 256
 
     def __init__(
         self,
