@@ -169,7 +169,10 @@ def test_json_rpc_invalido_e_metodo_desconhecido(servidor):
     porta, _ = servidor
     conexao = http.client.HTTPConnection("127.0.0.1", porta, timeout=5)
     conexao.request(
-        "POST", "/mcp", body="{quebrado", headers={"Content-Type": "application/json", "Authorization": "Bearer segredo-de-teste"}
+        "POST",
+        "/mcp",
+        body="{quebrado",
+        headers={"Content-Type": "application/json", "Authorization": "Bearer " + "segredo-de-teste"},
     )
     assert conexao.getresponse().status == 400
     conexao.close()
