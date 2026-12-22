@@ -5,6 +5,7 @@
 - Expiração por ociosidade: conferida em toda chamada e por varredura de 15 segundos.
 - Demonstração no Pages: disponibilidade do GitHub Pages, conferida pelo workflow de uptime.
 - Base do caso dentro da validade: workflow de frescor falha quando vence.
+- Rollback do servidor: RTO do mecanismo até 60 segundos, exercitado pelo drill em `docs/DRILL-ROLLBACK.md` e no CI.
 
 ## Alerta por taxa de queima
 

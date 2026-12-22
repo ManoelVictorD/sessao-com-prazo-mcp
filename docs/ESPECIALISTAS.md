@@ -13,7 +13,7 @@ Nascimento em 22/12/2026. Numeração conferida contra o ROSTER oficial, na pass
 | ESP-07 | Mobile/PWA | PASSA | demonstração web responsiva nos três viewports, toque de 44px e safe-area; aplicativo nativo e PWA instalável N/A em `docs/MOBILE.md` |
 | ESP-08 | Desktop | N/A | sem app desktop: superfície inexistente, servidor local do operador com demonstração estática no Pages |
 | ESP-09 | IoT/embarcados | N/A | sem firmware nem hardware: superfície inexistente |
-| ESP-10 | Cloud/DevOps/SRE | PASSA | workflows por SHA com actions.lock e concurrency, SLO em `docs/SLO.md`, rollback em `docs/ROLLBACK.md` |
+| ESP-10 | Cloud/DevOps/SRE | PASSA | workflows por SHA com actions.lock e concurrency, SLO em `docs/SLO.md`, rollback em `docs/ROLLBACK.md` e drill de rollback exercitado com RTO medido em `docs/DRILL-ROLLBACK.md`, script `scripts/drill_rollback.py` rodando no CI (passada ESP-08 a ESP-14 de 22/12/2026, 13:30) |
 | ESP-11 | Segurança ofensiva | PASSA | carga concorrente de initialize, corrida no teto exercitada, testes adversariais de IA e canário A49 |
 | ESP-12 | Segurança defensiva/AppSec | PASSA | teto e prazo no governador, token Bearer, Origin e Host conferidos, ZAP na demonstração |
 | ESP-13 | Privacidade/LGPD/governança de IA Aplicada | PASSA | sem telemetria, auditoria sem identificador de sessão em claro, `PRIVACY.md` |

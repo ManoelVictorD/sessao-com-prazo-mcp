@@ -309,3 +309,23 @@ jobs:
           persist-credentials: false
       - name: Verificar lockfile
         uses: github/gh-actions-lock@5fa07d19c267d19e29f4341f10fdf7f516375038 # verify/v0.5.1
+
+  drill-rollback:
+    name: Drill de rollback (ESP-10)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Python 3.12.16
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+      - name: Instalar dependências de runtime
+        run: pip install -r requirements.txt
+      - name: Drill de rollback exercitado com RTO medido
+        run: python scripts/drill_rollback.py
