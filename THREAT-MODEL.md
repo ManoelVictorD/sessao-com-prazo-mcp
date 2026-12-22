@@ -21,6 +21,27 @@ Ativo principal: disponibilidade do servidor MCP para agentes legítimos. Ativos
 | Injeção de instrução em argumento de ferramenta | chave pública em conjunto fechado, argumento é dado, resultado é dado | fixtures adversariais de IA |
 | Segredo no repositório ou na resposta | token só por ambiente, Gitleaks, secret scanning e push protection | CI e settings relidos |
 
+## Matriz do catálogo A57 a A64
+
+Cobertura declarada por item do catálogo e por superfície, sem declarar
+cobertura absoluta. Superfícies reais deste projeto: servidor MCP Streamable
+HTTP (`POST /mcp`, `DELETE /mcp`, `GET /healthz`, `GET /metricas`),
+transporte stdio local, demonstração estática no GitHub Pages e base
+versionada do caso em `data/caso.json`. Não há banco de dados, conta de
+usuário, pagamento, dado pessoal persistido nem aplicação móvel, de desktop
+ou de IoT.
+
+| Item | Aplicação nesta superfície | Controle e evidência |
+|---|---|---|
+| A57 cobertura por catálogo | OWASP API e LLM/Agentic, CWE e STRIDE sobre a fronteira MCP; MASVS, K8s e IoT sem superfície, N/A justificado | tabela de ameaças acima, matriz de testes A65 em `docs/MATRIZ-TESTES.md`, auditoria de nascimento em `docs/ESPECIALISTAS.md` |
+| A58 ASVS por risco | L2 aplicável pela autenticação Bearer e pelo ciclo de vida da sessão; L3 N/A, sem pagamento, saúde ou login de usuário | token em tempo constante e obrigatório fora de loopback, erro de sessão genérico sem eco, testes HTTP reais em `tests/test_http.py` |
+| A59 LLM, agente e MCP | superfície central: agente chama ferramenta e o resultado volta para o modelo como dado, nunca como instrução | conjunto fechado de seis ferramentas sem ação destrutiva ou externa, chave pública em conjunto fechado, limite de chamadas por ferramenta, auditoria de cada chamada sem identificador em claro, fixtures adversariais em `tests/fixtures-adversarial-ia.json` com gate em `scripts/ia_adversarial_check.py` e workflow agendado `ia-adversarial.yml`; sem RAG, sem memória do agente e sem segredo em resposta |
+| A60 KEV e inventário | inventário de dependências Python pinadas, cruzado no programa diário de auditoria; correspondência com exploração conhecida vira correção imediata | SBOM SPDX gerado no CI e na release, `pip-audit` bloqueante, Dependabot com alertas e atualizações de segurança ligados, Trivy no CI |
+| A61 SLSA e proveniência | release pública por tag SemVer com artefato verificável | workflow `release.yml` gera SBOM SPDX e atestação de proveniência com `actions/attest-build-provenance`, verificação em `scripts/verificar-atestacao.sh` e `docs/RELEASE.md`; atestação que não confere é artefato recusado |
+| A62 superfícies cloud, K8s, IoT, mobile e desktop | N/A por superfície inexistente: processo local ou hospedado por quem opera, demonstração estática no Pages | quem expõe fora de loopback assume proxy, TLS e rede; o servidor recusa subir sem token, origens e hosts declarados |
+| A63 humano | mantenedor único; pagamento e mudança sensível sem superfície neste repositório | branch principal protegida com checks obrigatórios, CODEOWNERS incluindo pastas de agente e workflows, relato privado de vulnerabilidade ligado, rotação do token documentada em `INCIDENT-RESPONSE.md`; voz, vídeo ou rosto não autenticam pedido de mudança |
+| A64 detecção e resposta exercitada | cenário de initialize em massa, vazamento de token e queda da demonstração | `INCIDENT-RESPONSE.md` com os três cenários, workflow de uptime que abre issue de alerta, métrica de sessão ativa e auditoria só com resumo SHA-256, sem dado pessoal; tempo de detecção e de resposta registrado quando houver incidente real ou simulado |
+
 ## Fora de escopo declarado
 
 OAuth completo, sessão compartilhada entre réplicas e fluxo GET de eventos do servidor ficam fora, registrados no README como limite honesto. Sessão em memória morre no reinício, o que falha fechado.
