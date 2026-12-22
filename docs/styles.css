@@ -37,6 +37,7 @@
   --texto-rotulo: 0.92rem;
   --texto-subtitulo: 1.12rem;
   --titulo-min: 2rem;
+  --titulo-celular: 1.85rem;
   --titulo-max: 3.4rem;
   --titulo-fluido: 6vw;
   --tracking-titulo: -0.02em;
@@ -140,7 +141,7 @@ a { color: var(--brasa-escura); font-weight: 700; }
 footer { padding: 0 var(--espaco-3) var(--espaco-4); color: var(--tinta-suave); }
 @media (max-width: 640px) {
   .garantias { grid-template-columns: minmax(0, 1fr); }
-  h1 { font-size: 1.85rem; }
+  h1 { font-size: var(--titulo-celular); }
   .topo { padding: var(--espaco-3) var(--espaco-2); }
   main { padding: var(--espaco-2); }
   .painel { padding: var(--espaco-2); }
