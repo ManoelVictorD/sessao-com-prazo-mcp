@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://manoelvictord.github.io/sessao-com-prazo-mcp/sitemap.xml

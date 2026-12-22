@@ -1,0 +1,35 @@
+name: Mutação (dirigida)
+
+on:
+  schedule:
+    - cron: "47 5 * * 2"
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+
+jobs:
+  mutacao:
+    name: mutação dirigida do governador de sessões
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Python 3.12.16
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+      - name: Instalar dependências
+        run: |
+          python -m pip install pip==26.3.1
+          pip install -r requirements-dev.txt
+          pip install -e .
+      - name: Mutação dirigida (break 100%)
+        run: python scripts/mutation_check.py

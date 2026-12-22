@@ -1,0 +1,3 @@
+# Architecture
+
+MCP Streamable HTTP server with governed sessions. Every session is born counted and with a deadline: configurable global and per-client caps, idle expiration checked on every call plus a periodic sweep, absolute maximum lifetime, audited eviction of the idlest session or refusal under pressure, and active-session metrics. Bearer token required outside loopback, Origin allowlist, Host checked against DNS rebinding, body size cap, generic session errors that never echo the identifier, and audit events carrying only SHA-256 digests. A concurrent initialize load suite in CI proves the cap holds. See `docs/ARQUITETURA.md` for the full description in Portuguese.

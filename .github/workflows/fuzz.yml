@@ -1,0 +1,33 @@
+name: fuzz
+
+on:
+  schedule:
+    - cron: "0 8 * * 0"
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+
+jobs:
+  fuzz:
+    name: fuzz do governador de sessões
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Python 3.12.16
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.16"
+      - name: Instalar dependências de fuzz
+        run: |
+          python -m pip install pip==26.3.1
+          pip install atheris==3.1.0 pydantic==2.14.4
+      - run: PYTHONPATH=src python fuzz/fuzz_validate.py -runs=5000 -seed=1

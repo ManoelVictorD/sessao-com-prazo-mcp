@@ -1,0 +1,3 @@
+# Dependências de runtime, pinadas (pip-audit e Trivy no CI).
+mcp==2.3.0
+pydantic==2.14.4

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sessao-com-prazo-mcp: sessão MCP com teto e prazo</title>
+<meta name="description" content="Servidor MCP Streamable HTTP com teto de sessões configurável, expiração por ociosidade, vida máxima, despejo auditado e métrica de sessão ativa.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="sessao-com-prazo-mcp: sessão MCP com teto e prazo">
+<meta property="og:description" content="Teto de sessões, expiração por ociosidade e despejo auditado, com suíte de carga no CI provando o limite.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="a11y-elevacao.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sessão com Prazo MCP", "url": "https://manoelvictord.github.io/sessao-com-prazo-mcp/", "description": "Servidor MCP Streamable HTTP com teto de sessões, expiração por ociosidade, despejo auditado e métrica de sessão ativa.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-interno">
+    <p class="selo">Servidor MCP Streamable HTTP · Cybersecurity de sessão</p>
+    <h1>sessao-com-prazo-mcp</h1>
+    <p class="subtitulo">Sessão sem teto e sem prazo acumula até derrubar o servidor para todos os agentes. Aqui toda sessão nasce com vaga contada, relógio de ociosidade e vida máxima, e sai com registro de auditoria.</p>
+    <p class="caso" id="caso-linha">Caso de referência: CVE-2026-59490, Spring AI, registrado em 17/12/2026. Base versionada 2026.12.22, válida até 21/01/2027.</p>
+  </div>
+</header>
+<main id="conteudo">
+  <section class="painel" aria-labelledby="titulo-simulador">
+    <div class="painel-cabeca">
+      <h2 id="titulo-simulador">Catraca de sessões</h2>
+      <p>Abra sessões, avance o relógio e veja o teto segurar. A simulação roda na página, com as mesmas regras do servidor.</p>
+    </div>
+    <div class="medidor" role="img" aria-label="Medidor de ocupação das sessões" id="medidor">
+      <div class="medidor-barra" id="medidor-barra"></div>
+      <span class="medidor-texto" id="medidor-texto">0 de 6 vagas</span>
+    </div>
+    <div class="controles">
+      <label>Teto de sessões
+        <input id="campo-teto" type="number" min="1" max="24" value="6" inputmode="numeric">
+      </label>
+      <label>Política sob pressão
+        <select id="campo-politica">
+          <option value="recusar">Recusar a nova</option>
+          <option value="despejar_ociosa">Despejar a mais ociosa</option>
+        </select>
+      </label>
+      <button type="button" id="botao-abrir" class="principal">Abrir sessão</button>
+      <button type="button" id="botao-avancar">Avançar 60s</button>
+      <button type="button" id="botao-limpar">Esvaziar</button>
+    </div>
+    <div id="veredito" class="veredito aguardando" role="status" aria-live="polite">
+      <strong id="veredito-titulo">Aguardando simulação</strong>
+      <p id="veredito-texto">Abra sessões até lotar a catraca. Ociosidade de 300 segundos e vida máxima de 3600 segundos valem na simulação.</p>
+    </div>
+    <ul id="fichas" class="fichas" aria-label="Sessões abertas na simulação"></ul>
+    <p id="vazio" class="vazio">Nenhuma sessão aberta. A catraca está livre.</p>
+  </section>
+  <section class="grade" aria-labelledby="titulo-garantias">
+    <h2 id="titulo-garantias">Garantias, nenhuma é promessa</h2>
+    <dl class="garantias">
+      <div><dt>Teto contado</dt><dd>Global e por cliente. Acima do teto, initialize recebe 429 com Retry-After, ou despeja a mais ociosa se a política mandar.</dd></div>
+      <div><dt>Prazo duplo</dt><dd>Expiração por ociosidade conferida em toda chamada e por varredura, mais vida máxima absoluta mesmo com atividade constante.</dd></div>
+      <div><dt>Despejo auditado</dt><dd>Criação, expiração, despejo, recusa e encerramento viram evento com resumo SHA-256. O identificador da sessão nunca entra em claro.</dd></div>
+      <div><dt>Porta conferida</dt><dd>Token Bearer obrigatório fora de loopback, Origin em lista fechada, Host conferido contra DNS rebinding, corpo com teto de 65536 bytes.</dd></div>
+    </dl>
+    <div id="estado-dados" class="estado-dados" role="status" aria-live="polite">
+      <p id="estado-dados-texto">Carregando a base versionada do caso.</p>
+      <button type="button" id="botao-recarregar" hidden>Tentar de novo</button>
+    </div>
+  </section>
+  <section class="uso" aria-labelledby="titulo-uso">
+    <h2 id="titulo-uso">Como usar</h2>
+    <p>Suba o servidor e aponte o cliente MCP para <code>POST /mcp</code>. Fora de loopback, defina o token antes:</p>
+    <pre tabindex="0" role="region" aria-label="Comandos de partida do servidor, região rolável"><code>SESSAO_COM_PRAZO_TETO=64 SESSAO_COM_PRAZO_OCIOSO_SEGUNDOS=300 sessao-com-prazo-mcp --porta 8765
+curl -s http://127.0.0.1:8765/metricas</code></pre>
+    <p>Ferramentas: métricas de sessões, saúde das sessões, simulação de carga, valores públicos versionados, explicação do caso e auditoria. Resultado é dado, nunca instrução.</p>
+    <p><a href="https://github.com/ManoelVictorD/sessao-com-prazo-mcp">Código, suíte de carga e modelo de ameaças no GitHub</a></p>
+  </section>
+</main>
+<footer>
+  <p>Projeto gratuito e aberto, licença MIT. Feito por Manoel Victor Duarte.</p>
+</footer>
+<script src="frame-buster.js"></script>
+<script src="observabilidade-ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+ "nome": "sessao-com-prazo-mcp",
+ "tipo_interface": "painel-de-catraca-noturna",
+ "secoes": [
+  "topo-noturno",
+  "catraca-medidor",
+  "fichas-de-sessao",
+  "garantias-cartoes",
+  "como-usar",
+  "rodape"
+ ],
+ "header_nav": "cabecalho-horizontal-escuro-sem-menu",
+ "cards": {
+  "geometria": "painel-arredondado-fichas",
+  "raio": "14px",
+  "sombra": "profunda-no-painel",
+  "colunas": 3
+ },
+ "tipografia": {
+  "display": "DejaVu Sans 800",
+  "corpo": "DejaVu Sans",
+  "escala": "1.25"
+ },
+ "espacamento": {
+  "ritmo": "28px",
+  "container": "1020px"
+ },
+ "grafico": "medidor-de-ocupacao-animado",
+ "rolagem": "topo-escuro-painel-simulador-grade",
+ "cores": [
+  "#211511",
+  "#f4e8d3",
+  "#c7512c",
+  "#5f7231"
+ ]
+}

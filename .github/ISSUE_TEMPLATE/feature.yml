@@ -1,0 +1,17 @@
+name: Pedido de recurso
+description: Dor real que ainda não é atendida
+labels: [enhancement]
+body:
+  - type: textarea
+    id: dor
+    attributes:
+      label: Qual é a dor real e quem sente essa dor
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta
+      description: Recurso que relaxa a ciclo de vida de sessão precisa de justificativa de ameaça.
+    validations:
+      required: true

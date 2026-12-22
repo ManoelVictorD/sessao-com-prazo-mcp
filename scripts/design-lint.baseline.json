@@ -1,0 +1,29 @@
+{
+  "criterio": "A160 design-lint ratchet",
+  "nota": "Valores crus existentes na adocao. Falha se aumentar ou surgir valor novo fora desta baseline. Baixar a baseline ao migrar para token: node scripts/design-lint.mjs --update-baseline",
+  "total": 28,
+  "entradas": {
+    "docs/a11y-elevacao.css|cor|#111827": 1,
+    "docs/a11y-elevacao.css|cor|#1e7a4f": 1,
+    "docs/a11y-elevacao.css|cor|#fff": 1,
+    "docs/a11y-elevacao.css|espaco|-9999px": 1,
+    "docs/a11y-elevacao.css|espaco|0.6rem": 1,
+    "docs/a11y-elevacao.css|espaco|1rem": 1,
+    "docs/a11y-elevacao.css|espaco|44px": 1,
+    "docs/styles.css|cor|#fff": 1,
+    "docs/styles.css|espaco|0.25rem": 2,
+    "docs/styles.css|espaco|0.35rem": 2,
+    "docs/styles.css|espaco|0.3rem": 1,
+    "docs/styles.css|espaco|0.55rem": 1,
+    "docs/styles.css|espaco|2px": 1,
+    "docs/styles.css|espaco|64ch": 1,
+    "docs/styles.css|tipografia|font-size:0.78rem": 1,
+    "docs/styles.css|tipografia|font-size:0.95rem": 1,
+    "docs/styles.css|tipografia|font-size:0.9rem": 1,
+    "docs/styles.css|tipografia|font-size:1.2rem": 1,
+    "docs/styles.css|tipografia|font-size:1.5rem": 1,
+    "docs/styles.css|tipografia|font-size:16px": 1,
+    "docs/styles.css|tipografia|font-weight:700": 5,
+    "docs/styles.css|tipografia|letter-spacing:0.18em": 1
+  }
+}

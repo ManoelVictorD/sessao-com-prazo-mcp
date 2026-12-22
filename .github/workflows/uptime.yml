@@ -1,0 +1,35 @@
+name: Monitoramento (uptime)
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  uptime:
+    name: demonstração no ar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Site publicado responde 200
+        run: |
+          codigo=$(curl -s -o /tmp/pagina.html -w "%{http_code}" https://manoelvictord.github.io/sessao-com-prazo-mcp/)
+          echo "HTTP $codigo"
+          test "$codigo" = "200"
+      - name: HTML referencia o app JS e o CSS
+        run: |
+          grep -q "app.js" /tmp/pagina.html
+          grep -q "styles.css" /tmp/pagina.html
+      - name: Base do caso publicada responde 200
+        run: |
+          codigo=$(curl -s -o /dev/null -w "%{http_code}" https://manoelvictord.github.io/sessao-com-prazo-mcp/data/caso.json)
+          test "$codigo" = "200"

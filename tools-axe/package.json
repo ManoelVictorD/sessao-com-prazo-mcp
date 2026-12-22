@@ -1,0 +1,10 @@
+{
+  "name": "sessao-com-prazo-mcp-tools-axe",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Ferramentas de teste axe-core e jsdom do gate visual, com lockfile versionado e npm ci.",
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "jsdom": "27.4.0"
+  }
+}

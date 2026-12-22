@@ -1,0 +1,38 @@
+name: Canary trava (A49)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+
+jobs:
+  canary:
+    name: Canário A49 presente (README + THREAT-MODEL)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Conferir canário por sessão, sem acessar a URL
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          padrao = re.compile(r"https://[a-z0-9]+\.canarytokens\.com/")
+          readme = padrao.findall(open("README.md", encoding="utf-8").read())
+          threat = padrao.findall(open("THREAT-MODEL.md", encoding="utf-8").read())
+          if not readme or readme != threat:
+              print("canario ausente ou divergente entre README e THREAT-MODEL")
+              sys.exit(1)
+          print("canario A49 presente e identico nos dois arquivos")
+          PY
