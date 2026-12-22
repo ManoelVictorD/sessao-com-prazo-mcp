@@ -149,7 +149,9 @@ def test_ping_notificacao_e_metricas(servidor):
     porta, _ = servidor
     _, cab, _ = initialize(porta)
     sid = cab["Mcp-Session-Id"]
-    status, _, corpo = chamar(porta, "POST", "/mcp", {"jsonrpc": "2.0", "id": 9, "method": "ping"}, {"Mcp-Session-Id": sid})
+    status, _, corpo = chamar(
+        porta, "POST", "/mcp", {"jsonrpc": "2.0", "id": 9, "method": "ping"}, {"Mcp-Session-Id": sid}
+    )
     assert status == 200 and corpo["result"]["sessao"]["chamadas"] >= 1
     status, _, corpo = chamar(
         porta, "POST", "/mcp", {"jsonrpc": "2.0", "method": "notifications/initialized"}, {"Mcp-Session-Id": sid}
