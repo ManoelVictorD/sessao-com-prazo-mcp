@@ -3,6 +3,7 @@
 Formato baseado em Keep a Changelog e versionamento SemVer. Mudança sem registro aqui é defeito.
 
 ## [Não lançado]
+- passada ESP-08 a ESP-14 de 2026-12-23: matriz zerada em docs/ESPECIALISTAS.md, postmortem sem culpa, plano de comunicacao de incidente com dado pessoal e confirmacao com regressao apos correcao registrados, com correcao executavel onde a superficie existe.
 
 ### Adicionado
 

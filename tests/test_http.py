@@ -216,3 +216,15 @@ def test_tools_call_variantes_e_erros(servidor):
     assert status == 400
     status, _, _ = call("simular_carga_sessoes", {"tentativas": "muitas"})
     assert status == 400
+
+
+def test_engano_de_cache_e_confusao_de_caminho(servidor):
+    """ESP-11: sufixo estatico em rota autenticada nao vaza nem cacheia."""
+    porta, _ = servidor
+    status, cab, _ = initialize(porta)
+    assert status == 200 and cab["Cache-Control"] == "no-store"
+    for caminho in ("/mcp.css", "/metricas.css", "/mcp/extra.css"):
+        status, cab, corpo = chamar(porta, "GET", caminho)
+        assert status == 404, caminho
+        assert cab["Cache-Control"] == "no-store", caminho
+        assert "Mcp-Session-Id" not in cab, caminho

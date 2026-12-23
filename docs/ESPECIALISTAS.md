@@ -157,3 +157,21 @@ Conferência sobre o HEAD remoto e76e71e26e e correções aplicadas nesta passad
 - ESP-05 Back-end/API: PASSA. Contrato das ferramentas MCP e do transporte Streamable HTTP em `docs/API.md` conferido.
 - ESP-06 Dados/BI: PASSA. `docs/DICIONARIO-DE-DADOS.md` e base do caso com fonte e validade conferidos.
 - ESP-07 Mobile/PWA: N/A justificado para PWA instalável em `docs/MOBILE.md`, página de demonstração sem uso em tela inicial, sem estado local e sem entrada compartilhada; responsividade conferida.
+
+## Passada ESP-08 a ESP-14 de 2026-12-23 (13:30, frente lote)
+
+Conferencia sobre o HEAD remoto `68a2f18bb5a7198ee0d735652a1d367ae6c54ed9` lido ao vivo antes de
+editar, com snapshot local identico e diff vazio. Catalogo de boas
+praticas, secoes ESP-08 a ESP-14, cruzado pratica a pratica contra a
+superficie real: servidor MCP local com teto de sessoes e demonstracao estatica. Veredito sem prova nao conta; N/A so
+por superficie inexistente, com o motivo na linha.
+
+| Codigo | Catalogo para decisao | Veredito e evidencia |
+|---|---|---|
+| ESP-08 Desktop | Electron endurecido e particao de sessao por contexto (inserido em 2026-12-22, documentacao do Electron, session e clearStorageData) | N/A justificado: sem aplicativo desktop empacotado, superficie inexistente |
+| ESP-09 IoT/embarcados | Validacao de todo dado de entrada do dispositivo por tamanho, estrutura e conteudo (inserido em 2026-12-22, ETSI EN 303 645, provisao 5.13) | N/A justificado: sem firmware, sensor ou hardware proprio, superficie inexistente |
+| ESP-10 Cloud/DevOps/SRE | SLO com orcamento de erro, rollback exercitado e postmortem sem culpa (inserido em 2026-12-22, Google SRE Book, capitulo 15) | PASSA: `docs/SLO.md`, `docs/ROLLBACK.md` e `docs/RUNBOOK.md` conferidos, com postmortem sem culpa registrado onde faltava nesta passada |
+| ESP-11 Seguranca ofensiva | Engano de cache web e confusao de caminho pelo caminho real (inserido em 2026-12-22, OWASP Cheat Sheet Series, Web Cache Security) | PASSA aplicado nesta passada: teste em `tests/test_http.py` prova que `/mcp.css` e `/metricas.css` com credencial respondem 404 com Cache-Control no-store e que o initialize autenticado responde no-store, sem sessao em cache compartilhado |
+| ESP-12 Seguranca defensiva/AppSec | DAST ZAP com fail_action e instalacao Python com verificacao de hash onde houver requirements (inserido em 2026-12-22, documentacao oficial do pip, Secure installs) | PASSA: PASSA aplicado nesta passada: `requirements.txt` e `requirements-dev.txt` regenerados com todas as transitivas fixadas e hashes sha256 do PyPI, instalacao no CI com --require-hashes; ZAP com fail_action true conferido |
+| ESP-13 Privacidade/LGPD/governanca de IA Aplicada | Plano de comunicacao de incidente com dado pessoal (inserido em 2026-12-22, LGPD artigo 48 e Resolucao CD/ANPD 15/2024) | PASSA aplicado nesta passada em `INCIDENT-RESPONSE.md`: avaliacao de risco, comunicacao em ate tres dias uteis quando o criterio legal se aplicar e registro de todo incidente por no minimo cinco anos; `PRIVACY.md` conferido |
+| ESP-14 QA todas as camadas | Teste de confirmacao e de regressao apos correcao de defeito (inserido em 2026-12-22, ISTQB CTFL v4.0, secao 2.2.3) | PASSA aplicado nesta passada em `docs/MATRIZ-TESTES.md`, com conferencia de zero GAP aberto real na matriz |
