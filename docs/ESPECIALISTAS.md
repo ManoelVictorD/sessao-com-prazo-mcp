@@ -145,3 +145,15 @@ cada linha cita o arquivo ou job conferido.
 - ESP-19 Release e supply chain: PASSA. `.github/workflows/release.yml` com SBOM SPDX e attestations write, job SBOM (Syft) verde e drill de rollback com RTO medido no CI.
 - ESP-20 Observabilidade e incidente: PASSA. `.github/workflows/uptime.yml`, `docs/SLO.md`, `docs/RUNBOOK.md`, `INCIDENT-RESPONSE.md` e security.txt publicado.
 - ESP-21 Dados, ML e IA Aplicada: PASSA: superficie de agente e MCP com job adversarial de IA (injecao e exfiltracao) verde, `docs/MODEL-CARD.md` e `docs/DATASET-CARD.md`, saida de modelo tratada como nao confiavel.
+
+## Revalidação ESP-01 a ESP-07 (23/12/2026, passada das 06:15)
+
+Conferência sobre o HEAD remoto e76e71e26e e correções aplicadas nesta passada, um dono por repo. Veredito sem prova não conta.
+
+- ESP-01 Produto: PASSA. JTBD, North Star e guarda já existiam; árvore de oportunidade e solução (OST) e classificação de Kano como hipótese sem amostra aplicados nesta passada em `docs/PRODUTO.md`. Nenhuma telemetria de uso é coletada.
+- ESP-02 Arquitetura: PASSA. `docs/ARQUITETURA.md`, `docs/architecture.md` e ADR 0001 conferidos.
+- ESP-03 UX/UI: PASSA. `docs/DESIGN.md` com referências adotadas, rejeitadas e anti-referências e identidade própria conferidos.
+- ESP-04 Front-end: PASSA. schema.org, Open Graph e sitemap já existiam; canonical e og:url aplicados nesta passada em `docs/index.html`.
+- ESP-05 Back-end/API: PASSA. Contrato das ferramentas MCP e do transporte Streamable HTTP em `docs/API.md` conferido.
+- ESP-06 Dados/BI: PASSA. `docs/DICIONARIO-DE-DADOS.md` e base do caso com fonte e validade conferidos.
+- ESP-07 Mobile/PWA: N/A justificado para PWA instalável em `docs/MOBILE.md`, página de demonstração sem uso em tela inicial, sem estado local e sem entrada compartilhada; responsividade conferida.
