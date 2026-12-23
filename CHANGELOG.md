@@ -3,6 +3,7 @@
 Formato baseado em Keep a Changelog e versionamento SemVer. Mudança sem registro aqui é defeito.
 
 ## [Não lançado]
+- passada ESP-15 a ESP-21 de 2026-12-23 (16:30, frente lote): matriz re-verificada em docs/ESPECIALISTAS.md, sugestão de correção WCAG 3.3.3 aplicada onde havia formulário real e runbook reescrito específico do servidor MCP.
 - passada ESP-08 a ESP-14 de 2026-12-23: matriz zerada em docs/ESPECIALISTAS.md, postmortem sem culpa, plano de comunicacao de incidente com dado pessoal e confirmacao com regressao apos correcao registrados, com correcao executavel onde a superficie existe.
 
 ### Adicionado
