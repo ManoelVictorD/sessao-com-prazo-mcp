@@ -14,8 +14,10 @@ function teto() {
   // WCAG 3.3.3: erro de entrada ganha sugestao de correcao conhecida
   // junto do campo, em vez de ajuste silencioso.
   campo.setAttribute("aria-invalid", valido ? "false" : "true");
-  elemento("ajuda-teto").textContent = valido
-    ? "Número inteiro de 1 a 24, por exemplo 6."
+  const ajuda = elemento("ajuda-teto");
+  ajuda.hidden = valido;
+  ajuda.textContent = valido
+    ? ""
     : "Teto inválido: informe um número inteiro de 1 a 24, por exemplo 6. Enquanto isso vale o teto ajustado para a faixa.";
   return Number.isFinite(valor) ? Math.min(24, Math.max(1, valor)) : 6;
 }
