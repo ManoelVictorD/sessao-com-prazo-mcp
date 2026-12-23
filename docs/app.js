@@ -1,5 +1,5 @@
 "use strict";
-// Catraca de sessões: mesmas regras do servidor, só textContent.
+// Catraca de sessões, só textContent.
 const OCIOSO = 300;
 const VIDA_MAXIMA = 3600;
 let relogio = 0;
@@ -11,8 +11,7 @@ function teto() {
   const campo = elemento("campo-teto");
   const valor = parseInt(campo.value, 10);
   const valido = Number.isFinite(valor) && valor >= 1 && valor <= 24;
-  // WCAG 3.3.3: erro de entrada ganha sugestao de correcao conhecida
-  // junto do campo, em vez de ajuste silencioso.
+  // WCAG 3.3.3: sugestao de correcao junto do campo.
   campo.setAttribute("aria-invalid", valido ? "false" : "true");
   const ajuda = elemento("ajuda-teto");
   ajuda.hidden = valido;

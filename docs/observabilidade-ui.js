@@ -1,5 +1,4 @@
-// Erro acessível, quadros longos e Web Vitals locais, sem rede.
-// Medições em window.__observabilidadeUi, sem dado pessoal.
+// Web Vitals locais em window.__observabilidadeUi, sem rede.
 const obs = { erros: [], quadrosLongos: [], vitais: { lcp: null, cls: 0, inp: null } };
 window.__observabilidadeUi = obs;
 const v = obs.vitais;

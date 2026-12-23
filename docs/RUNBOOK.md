@@ -109,6 +109,20 @@ continuam as mesmas. Depois de subir: `saude_sessoes` respondendo,
 demonstração no ar com console silencioso. Só então fechar a issue
 de alerta.
 
+## Escalação e contato
+
+Mantenedor do `sessao-com-prazo-mcp`: Manoel Victor Duarte. Sessão
+recusada, despejada ou vazada em uso real entra como issue no
+repositório com versão, sistema e o motivo devolvido pelo
+governador, sem identificador de sessão, token nem conteúdo
+sensível, conforme `SUPPORT.md`. Vulnerabilidade segue o relato
+privado de `SECURITY.md` em
+https://github.com/ManoelVictorD/sessao-com-prazo-mcp/security/advisories/new
+com resposta inicial em até 7 dias; nunca issue pública com detalhe
+explorável antes da correção. Incidente com suspeita de sessão
+indevida escala direto para `INCIDENT-RESPONSE.md`, com troca do
+token e reinício para encerrar todas as sessões.
+
 ## Postmortem sem culpa
 
 Incidente fechado ganha registro curto neste repositório, em
