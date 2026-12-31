@@ -207,3 +207,31 @@ no goal do programa.
   prova; a proveniência existente é a atestação do GitHub.
 - ESP-20 Observabilidade e incidente: CORRIGIDO nesta passada: `docs/RUNBOOK.md` era o texto genérico idêntico ao de outros repositórios e ainda descrevia a superfície errada; reescrito específico do servidor MCP Streamable HTTP, com sinais de ocupação, expiração, despejo e recusa de porta, incidentes próprios, taxa de queima, rollback com drill e postmortem sem culpa. Uptime, SLO e security.txt conferidos.
 - ESP-21 Dados, ML e IA Aplicada: PASSA: job adversarial de IA, `docs/DATASET-CARD.md` e `docs/MODEL-CARD.md` conferidos; sem modelo treinado. Divisão treino e teste da fila A167 é N/A por superfície inexistente.
+
+## 31/12/2026: catraca de sessões sob as práticas A200
+
+HEAD de partida conferido na API: `899d5af526b9a4db9c21f01a21f8b5c3706e6b1a`. O governador que conta
+vaga, cobra prazo e despeja sessão ociosa foi o objeto de cada
+verificação abaixo.
+
+- ESP-08 Desktop, N/A: procurei Electron e BrowserWindow no pacote
+  Python e no manifesto; o que existe é servidor HTTP em loopback
+  mais página de demonstração, janela nenhuma para proteger.
+- ESP-09 IoT/embarcado, N/A: firmware, ESP32 e MQTT não aparecem no
+  fonte; quem conversa aqui são processos pelo protocolo MCP.
+- ESP-10 Cloud/DevOps/SRE, PASSA: pelo capítulo de monitoramento do
+  Google SRE Book, o sintoma externo (healthz mudo, recusa 429 por
+  teto) ganhou par interno nomeado em docs/SLO.md: métricas de
+  ocupação e eventos de expiração com motivo. O teste novo força a
+  expiração e lê o mesmo fato dos dois lados.
+- ESP-11 Segurança ofensiva, N/A: WSTG-IDNT-04 pede conta de pessoa;
+  aqui o identificador é sessão de máquina sorteada com 32 bytes e
+  a recusa não entrega quem existe.
+- ESP-12 Defensiva/AppSec, PASSA: padrão de codificação Python
+  registrado em docs/CODIFICACAO-SEGURA.md conforme PW.5.1 do SSDF,
+  cobrado pelo Ruff com família S e pela conferência de formato.
+- ESP-13 Privacidade/LGPD, N/A: sessão de máquina, resumo e
+  contador, zero dado pessoal; artigo 39 sem objeto, fronteira no
+  PRIVACY.md.
+- ESP-14 QA, PASSA: MC/DC da expiração, ociosidade ou vida máxima,
+  com quatro cenários provando cada condição sozinha.
