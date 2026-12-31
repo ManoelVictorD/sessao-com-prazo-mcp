@@ -210,7 +210,7 @@ no goal do programa.
 
 ## 31/12/2026: catraca de sessões sob as práticas A200
 
-HEAD de partida conferido na API: `899d5af526b9a4db9c21f01a21f8b5c3706e6b1a`. O governador que conta
+Commit de partida conferido na API: `899d5af526b9` (base completa no registro da frente B). O governador que conta
 vaga, cobra prazo e despeja sessão ociosa foi o objeto de cada
 verificação abaixo.
 
