@@ -135,6 +135,7 @@ def test_carga_concorrente_nunca_passa_do_teto():
         except TetoAtingido:
             # ESP-17: excedente recusado e o comportamento sob teste; a contagem final confere.
             pass
+
     fios = [threading.Thread(target=tentar, args=(i,)) for i in range(200)]
     for fio in fios:
         fio.start()
