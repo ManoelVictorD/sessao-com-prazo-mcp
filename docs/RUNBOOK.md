@@ -1,133 +1,78 @@
-# Runbook de operação: sessao-com-prazo-mcp
+# Operar a catraca de sessões
 
-Superfície operada: servidor MCP Streamable HTTP
-(`src/sessao_com_prazo_mcp/http_server.py`) com governador de sessões
-(`sessoes.py`), transporte stdio local opcional e demonstração
-estática no GitHub Pages. Sessão vive na memória do processo:
-reiniciar encerra todas as sessões, o que é seguro e declarado.
-Nenhum dado de quem usa sai da máquina de quem opera o servidor.
+Este servidor MCP existe por um motivo estreito: nenhuma sessão vive
+para sempre nem entra sem vaga. Quem opera lê primeiro o sintoma na
+tabela abaixo e só depois mexe em configuração. Ajustar teto sem olhar
+a métrica esconde vazamento de sessão de cliente mal comportado.
 
-Subir e conferir:
+| Sintoma | Primeira conferência | Leitura provável |
+|---|---|---|
+| Cliente novo recebe 429 | `metricas_sessoes`: ativas, teto e recusadas | Teto cheio ou cliente abrindo sessão sem encerrar |
+| Ativas não caem no fim do expediente | Tempo desde a última chamada de cada cliente | Ociosidade longa demais ou varredura parada |
+| Cliente perde a sessão trabalhando | Contador de despejadas e política vigente | Limiar de despejo curto para o ritmo real |
+| 401 ou 403 em cliente conhecido | Token, `Origin` e `Host` da requisição | Porta conferida recusando, não defeito do governador |
+| Demonstração fora do ar | Workflow de uptime e última issue de alerta | Pages, não o servidor MCP |
 
-```bash
-pip install .
-SESSAO_COM_PRAZO_TETO=64 SESSAO_COM_PRAZO_OCIOSO_SEGUNDOS=300 sessao-com-prazo-mcp --porta 8765
-```
+## Subida e publicação
 
-Fora de loopback o servidor nem sobe sem `SESSAO_COM_PRAZO_TOKEN`,
-`SESSAO_COM_PRAZO_ORIGENS` e `SESSAO_COM_PRAZO_HOSTS` definidos.
-Saúde e ocupação: ferramenta MCP `saude_sessoes` e
-`metricas_sessoes`, ou `GET /metricas` autenticado, com ativas,
-teto, ocupação percentual, pico, criadas, expiradas, despejadas,
-recusadas e encerradas. Auditoria do ciclo de vida:
-`consultar_auditoria`, só com resumo SHA-256, nunca com o
-identificador de sessão em claro.
+Instalação local com `pip install .` e partida com
+`sessao-com-prazo-mcp --porta 8765`. Os padrões nascem contados: 64
+sessões no total, 8 por cliente, 300 segundos de ociosidade e 3600
+segundos de vida máxima, todos ajustáveis por ambiente com o prefixo
+`SESSAO_COM_PRAZO_`. Fora de loopback a partida é recusada sem token,
+origens e hosts declarados; essa recusa é o comportamento certo e não
+deve ser contornada para "testar rápido" em rede aberta. A demonstração
+estática publica pelo workflow de Pages a partir de `docs/`, separada
+do processo que guarda sessões.
 
-## Sinais próprios deste servidor
+## Saúde: os números que importam
 
-- Ocupação encostando no teto: `metricas_sessoes` com ativas perto
-  de `SESSAO_COM_PRAZO_TETO` (padrão 64, e 8 por cliente em
-  `SESSAO_COM_PRAZO_TETO_CLIENTE`) e recusas subindo. Acima do teto
-  o `initialize` responde HTTP 429 com `Retry-After`, nunca 5xx.
-- Sessão que não expira: ativas não caem depois de
-  `SESSAO_COM_PRAZO_OCIOSO_SEGUNDOS` (padrão 300) sem chamada, nem
-  depois da vida máxima `SESSAO_COM_PRAZO_VIDA_MAXIMA_SEGUNDOS`
-  (padrão 3600). A expiração é conferida em toda chamada e pela
-  varredura de 15 segundos; se não cair, é defeito do governador,
-  não ajuste de configuração.
-- Despejo em excesso: despejadas subindo com a política
-  `SESSAO_COM_PRAZO_POLITICA` de despejar a mais ociosa além de
-  `SESSAO_COM_PRAZO_DESPEJO_OCIOSO_SEGUNDOS`. Cliente legítimo
-  perdendo sessão no meio do trabalho é sinal de limiar curto
-  demais ou de teto pequeno para a carga real.
-- Recusa de porta: 401 ou 403 em cliente legítimo aponta token,
-  `Origin` fora da lista fechada ou `Host` não conferido contra
-  DNS rebinding. Erro de sessão é genérico de propósito, sem
-  distinguir desconhecida de expirada e sem ecoar o identificador.
-- Base do caso vencida: o workflow de frescor reprova quando a
-  validade de `data/caso.json` (caso CVE-2026-59490) vence.
-- Demonstração fora do ar: workflow de uptime de hora em hora
-  falha e abre issue de alerta, que só fecha com recuperação
-  verificada, nunca por silêncio.
-- CI do HEAD: lint, tipos, Bandit, testes do governador, carga
-  concorrente de `initialize` provando 200 dentro do teto e 429
-  acima, orçamento de performance e axe reprovam antes de publicar.
+A ferramenta `saude_sessoes` responde se o governador está de pé; o
+quadro completo vem de `metricas_sessoes` ou de `GET /metricas`
+autenticado: ativas, ocupação percentual, pico desde a partida,
+criadas, expiradas, despejadas, recusadas e encerradas. Saúde boa é
+ocupação longe do teto em horário normal, expiradas acompanhando o fim
+do uso e recusadas perto de zero. O histórico de `consultar_auditoria`
+mostra criação, expiração, despejo e encerramento só com resumo
+SHA-256 do identificador, porque log de operação não é lugar de
+identificador de sessão em claro. A base do caso CVE-2026-59490 em
+`data/caso.json` tem validade própria e o workflow de frescor reprova
+quando ela vence, pedindo reconferência da fonte.
 
-## Incidentes e resposta
+## Diagnóstico de incidente
 
-1. Teto saturado com recusas: confirmar em `metricas_sessoes` se
-   é carga legítima ou cliente abrindo sessão sem encerrar com
-   `DELETE /mcp`. Carga legítima: subir o teto por ambiente e
-   reiniciar, registrando o novo valor. Cliente vazando sessão:
-   encurtar a ociosidade ou trocar a política para despejar a
-   mais ociosa, nunca desligar o teto.
-2. Sessão vazando sem expirar: reproduzir com a suíte do
-   governador antes de corrigir, porque é exatamente o defeito do
-   caso de referência. Correção entra com teste que falhava.
-3. Token vazado ou cliente indevido: trocar
-   `SESSAO_COM_PRAZO_TOKEN`, reiniciar para encerrar todas as
-   sessões e conferir `consultar_auditoria` no período. Suspeita
-   de sessão indevida segue `INCIDENT-RESPONSE.md`.
-4. Origem ou host legítimo recusado: conferir
-   `SESSAO_COM_PRAZO_ORIGENS` e `SESSAO_COM_PRAZO_HOSTS` contra o
-   cliente real. Nunca abrir a lista para qualquer origem.
-5. Frescor vencido: reconferir o caso na fonte registrada em
-   `data/caso.json`, atualizar a base com nova validade e publicar.
-   Nunca só esticar a validade sem reconferir a fonte.
-6. Demonstração fora do ar: confirmar no uptime e no Pages,
-   republicar a versão anterior se a queda veio de um commit e
-   conferir o console silencioso antes de fechar a issue.
+Teto saturado: separe carga legítima de cliente vazando sessão. Carga
+legítima pede teto maior por ambiente, registrado com o pico observado.
+Cliente vazando pede correção no cliente para encerrar com
+`DELETE /mcp`; subir o teto só adia o estouro. Sessão que não expira
+depois da ociosidade e da vida máxima é defeito: reproduza com
+`simular_carga_sessoes`, que exercita o governador sem rede, e abra
+issue com os contadores antes e depois. Despejo em excesso costuma ser
+limiar curto: compare o intervalo típico entre chamadas do cliente com
+`SESSAO_COM_PRAZO_DESPEJO_OCIOSO_SEGUNDOS` antes de trocar a política
+para recusar. Recusa de porta se diagnostica pelo cabeçalho, nunca
+desligando a conferência de `Origin` e `Host`, que é a proteção contra
+DNS rebinding.
 
-## Alerta por taxa de queima
+## Rollback
 
-Objetivo de disponibilidade da demonstração: 99% das verificações
-horárias no mês, orçamento de erro de 1%. A taxa de queima é a taxa
-de erro observada dividida pela permitida, em janelas múltiplas
-(Google SRE Workbook, capítulo 5), calculada por
-`scripts/taxa_de_queima.py`:
+Não há banco nem estado persistido: sessão vive na memória e reiniciar
+encerra todas, o que os clientes tratam abrindo sessão nova. Voltar
+versão é publicar a tag anterior do pacote e reiniciar o processo com
+a mesma configuração de ambiente; a demonstração volta pelo workflow de
+Pages da tag anterior. O drill em `docs/DRILL-ROLLBACK.md` exercita
+esse caminho e mede o tempo de retorno. Depois do rollback, confira
+`saude_sessoes`, abra uma sessão de teste até o `DELETE /mcp` e anote
+causa, versão defeituosa e versão restaurada no CHANGELOG antes de
+tentar a correção de novo.
 
-| Queima | Janela longa | Janela curta | Ação |
-|---|---|---|---|
-| 6 ou mais | 24 h | 1 h | tratar como incidente e corrigir na mesma passada |
-| 3 ou mais | 72 h | 6 h | abrir correção priorizada e acompanhar |
-| 1 ou mais | 30 dias | 72 h | revisar o orçamento e a causa na rotação |
+## Escalação e contatos
 
-A janela longa prova o gasto relevante e a curta prova que ele
-continua. Falha única do uptime já abre a issue; a queima decide a
-urgência, não substitui o alerta. Para o servidor MCP em si, o SLO
-é o de `docs/SLO.md`: `initialize` dentro do teto com p95 abaixo de
-300 ms em loopback e 429 imediato acima do teto.
-
-## Recuperação e rollback
-
-Voltar é instalar a versão anterior do pacote ou do commit e subir
-de novo, conforme `docs/ROLLBACK.md`, com RTO do mecanismo até 60
-segundos exercitado pelo drill em `docs/DRILL-ROLLBACK.md` e no CI.
-As variáveis de ambiente de teto, prazo, token, origens e hosts
-continuam as mesmas. Depois de subir: `saude_sessoes` respondendo,
-`initialize` dentro do teto com 200, acima do teto com 429 e
-demonstração no ar com console silencioso. Só então fechar a issue
-de alerta.
-
-## Escalação e contato
-
-Mantenedor do `sessao-com-prazo-mcp`: Manoel Victor Duarte. Sessão
-recusada, despejada ou vazada em uso real entra como issue no
-repositório com versão, sistema e o motivo devolvido pelo
-governador, sem identificador de sessão, token nem conteúdo
-sensível, conforme `SUPPORT.md`. Vulnerabilidade segue o relato
-privado de `SECURITY.md` em
-https://github.com/ManoelVictorD/sessao-com-prazo-mcp/security/advisories/new
-com resposta inicial em até 7 dias; nunca issue pública com detalhe
-explorável antes da correção. Incidente com suspeita de sessão
-indevida escala direto para `INCIDENT-RESPONSE.md`, com troca do
-token e reinício para encerrar todas as sessões.
-
-## Postmortem sem culpa
-
-Incidente fechado ganha registro curto neste repositório, em
-`docs/`: linha do tempo, impacto em sessões recusadas, despejadas
-ou vazadas, causa raiz, o que a detecção pegou e o que não pegou, e
-correção com dono e prazo. Sem nome de culpado: o sistema é que
-falhou. A lição vira critério ou teste quando couber, ligada ao
-commit da correção.
+Falha de segurança, como sessão aceita sem token ou identificador em
+claro em log, segue o canal privado descrito em `SECURITY.md`, nunca
+issue pública com detalhe explorável. Defeito funcional vai para issue
+com os contadores de `metricas_sessoes`, a configuração de tetos e
+prazos sem o token, e o passo que reproduz. O mantenedor é o dono do
+repositório e decide teto, política de despejo e prazo; quem opera não
+altera padrão em produção sem registrar o motivo. Alerta de uptime só
+fecha com recuperação verificada na demonstração, nunca por silêncio.
