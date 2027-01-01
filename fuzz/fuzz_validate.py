@@ -37,6 +37,7 @@ def exercitar(dados: bytes) -> None:
         else:
             _GOV.varrer(agora=_RELOGIO[0])
     except (TetoAtingido, SessaoInvalida):
+        # ESP-17: recusa esperada do governador; o invariante abaixo e o veredito do fuzz.
         pass
     assert _GOV.metricas(agora=_RELOGIO[0])["sessoes_ativas"] <= 4
 

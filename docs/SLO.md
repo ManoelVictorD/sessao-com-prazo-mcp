@@ -26,3 +26,7 @@ sintoma, como expiração por ociosidade dentro do prazo, fica em
 métrica e evento para investigação, sem chamado. Prova executável:
 `tests/test_esp_2026_12_31.py` induz a expiração e confere o mesmo
 fato nas métricas e no evento.
+
+## Quando chamar uma pessoa (ESP-20, 2027-01-01)
+
+O chamado exige sintoma com dono e saida: agente legitimo recusado em serie ou healthz sem resposta, acao disponivel na hora (subir o teto com criterio, drenar sessao presa ou reiniciar o servidor) e impacto percebido por quem chama a ferramenta. Expiracao normal por ociosidade e despejo dentro da politica ficam em metrica e auditoria, sem chamado.

@@ -218,6 +218,7 @@ def simular_carga(tentativas: int, teto: int, ocioso_segundos: float = 300.0) ->
             governador.abrir(f"cliente-{i}", agora=1000.0)
             aceitas += 1
         except TetoAtingido:
+            # ESP-17: a demonstracao provoca o teto de proposito e mostra o resultado nas metricas seguintes.
             pass
     metricas = governador.metricas(agora=1000.0)
     return {

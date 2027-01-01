@@ -235,3 +235,15 @@ verificação abaixo.
   PRIVACY.md.
 - ESP-14 QA, PASSA: MC/DC da expiração, ociosidade ou vida máxima,
   com quatro cenários provando cada condição sozinha.
+
+## ESP-15 a ESP-21 (2027-01-01)
+
+| Pratica | Veredito | Evidencia nesta passada |
+|---|---|---|
+| ESP-15 imagem responsiva | N/A | A demonstracao em docs nao carrega foto nem ilustracao raster de conteudo; a catraca e texto e controles, e PNG so existe em baseline visual de teste. Busca executada sem imagem para dimensionar. |
+| ESP-16 titulo da pagina | PASSA | Pagina unica da demonstracao com titulo que nomeia sessao MCP com teto e prazo; abrir ou expirar sessao nao troca de vista e nenhum identificador aparece no titulo. |
+| ESP-17 excecao nao ignorada | PASSA | Recusas esperadas do fuzz, do teto na demonstracao e no teste de concorrencia ganharam justificativa no lugar; Ctrl+C do servidor HTTP tambem, e o check-links declara o arquivo pulado. |
+| ESP-18 ambiente documentado | PASSA | .env.example novo cobrindo token, origens, hosts, auditoria, politica e limites do governador, alvo do k6 e PYTHONPATH, sem valor real; .gitignore passou a proteger .env. |
+| ESP-19 dependency review | PASSA | Job conferido no ci.yml restrito a pull_request, severidade alta reprovando e SHA completo fixado. |
+| ESP-20 alerta acionavel | PASSA | Regra de chamado propria no docs/SLO.md, amarrada a sessao recusada. |
+| ESP-21 esquema de modelo | N/A | O governador conta sessoes e prazos por regra fixa; busca sem treino, inferencia, embedding ou biblioteca de modelo. Nao ha dado de treino nem servico de modelo para esquematizar. |

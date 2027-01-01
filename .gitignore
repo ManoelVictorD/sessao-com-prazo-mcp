@@ -17,3 +17,8 @@ semgrep.sarif
 
 .venv-local/
 .pw-browsers/
+
+# Ambiente local (ESP-18): segredo nunca versionado, exemplo sim.
+.env
+.env.*
+!.env.example

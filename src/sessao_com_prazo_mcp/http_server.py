@@ -273,6 +273,7 @@ def servir(
     try:
         servidor.serve_forever(poll_interval=0.5)
     except KeyboardInterrupt:
+        # ESP-17: Ctrl+C encerra o servidor de proposito; o finally fecha o socket.
         pass
     finally:
         servidor.server_close()
